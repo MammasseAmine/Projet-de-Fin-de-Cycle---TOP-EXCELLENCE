@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accompagnement Projet Fin de Cycle - TOP EXCELLENCE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+/* --- VARIABLES & RESET --- */
+:root {
+    --bg-dark: #0a192f;
+    --bg-light: #f8f9fa;
+    --text-light: #ccd6f6;
+    --text-dark: #212529;
+    --primary-blue: #3b82f6;
+    --accent-cyan: #67e8f9;
+    --accent-gold: #f59e0b;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Lato', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
+    --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+    --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-sans); background-color: var(--bg-dark);
+    color: var(--text-light); line-height: 1.7; overflow-x: hidden;
+}
+
+/* --- SCROLL ANIMATIONS --- */
+.fade-in-up { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+.fade-in-up.animate { opacity: 1; transform: translateY(0); }
+.fade-in-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s ease; }
+.fade-in-left.animate { opacity: 1; transform: translateX(0); }
+.fade-in-right { opacity: 0; transform: translateX(50px); transition: all 0.8s ease; }
+.fade-in-right.animate { opacity: 1; transform: translateX(0); }
+.fade-in { opacity: 0; transition: all 0.8s ease; }
+.fade-in.animate { opacity: 1; }
+
+/* --- STYLE POUR LA VIDÉO ET LE BOUTON DE SON --- */
+#background-audio-video { display: none; }
+#unmute-button {
+    position: fixed; bottom: 20px; right: 20px; z-index: 1001;
+    background: var(--accent-cyan); color: var(--bg-dark); border: none;
+    border-radius: 50%; width: 60px; height: 60px; font-size: 24px;
+    cursor: pointer; box-shadow: 0 5px 20px rgba(103, 232, 249, 0.3);
+    transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
+}
+#unmute-button:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(103, 232, 249, 0.5); }
+
+/* --- LANGUAGE SWITCHING --- */
+.lang-switcher {
+    position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex;
+    gap: 10px; background: rgba(17, 34, 64, 0.8); padding: 10px;
+    border-radius: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.lang-btn {
+    padding: 8px 15px; border: none; background: transparent; cursor: pointer;
+    border-radius: 20px; font-weight: 700; transition: all 0.3s ease; color: var(--accent-cyan);
+}
+.lang-btn.active { background: var(--gradient-primary); color: var(--bg-dark); transform: scale(1.05); }
+.lang-btn:hover:not(.active) { background: var(--primary-blue); color: white; }
+
+/* --- LANGUAGE CONTENT --- */
+.lang-content { display: none; }
+.lang-content.active { display: block; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+/* --- SECTIONS GÉNÉRALES --- */
+section { padding: 100px 7%; text-align: center; position: relative; overflow: hidden; }
+h2 {
+    font-family: var(--font-serif); font-size: 3rem; margin-bottom: 20px;
+    color: white; position: relative; display: inline-block;
+}
+.section-subtitle {
+    font-size: 1.2rem; color: var(--text-light); max-width: 800px;
+    margin: 0 auto 60px auto; opacity: 0.9;
+}
+.bg-light-section { background: var(--bg-light); color: var(--text-dark); }
+.bg-light-section h2 { color: var(--bg-dark); }
+.bg-light-section .section-subtitle { color: #495057; }
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 40px 5%; background: var(--bg-dark) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill="%231e293b" fill-opacity="0.4"><rect x="50" width="50" height="50"/><rect y="50" width="50" height="50"/></g></svg>');
+}
+
+/* --- MODIFICATION POUR LE LOGO --- */
+.logo-container {
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    border: 1px solid rgba(103, 232, 249, 0.2);
+    padding: 20px 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+    animation: float 5s ease-in-out infinite;
+    transition: all 0.3s ease;
+    background-color: snow;
+}
+.logo-container:hover {
+    border-color: rgba(103, 232, 249, 0.5);
+    transform: scale(1.2);
+}
+.logo {
+    max-width: 350px;
+    height: auto;
+    margin-bottom: 0;
+    animation: none;
+}
+/* --- FIN MODIFICATION LOGO --- */
+
+.hero-content { max-width: 900px; position: relative; z-index: 2; text-align: center; }
+.hero-content .animate-title { font-family: var(--font-serif); font-size: 4rem; line-height: 1.2; margin-bottom: 25px; color: white; }
+.hero-content .highlight { color: var(--accent-cyan); }
+.hero-content .animate-subtitle { font-size: 1.3rem; color: var(--text-light); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.cta-button {
+    display: inline-block; padding: 18px 40px; font-size: 1.1rem; font-weight: 700; color: var(--bg-dark);
+    background: var(--gradient-primary); border: none; border-radius: 50px; text-decoration: none;
+    transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+.cta-button:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(103, 232, 249, 0.4); }
+
+/* --- SERVICES SECTION --- */
+.services-section { background-color: #0f1f3d; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.service-card {
+    background: rgba(17, 34, 64, 0.7); border: 1px solid rgba(103, 232, 249, 0.2);
+    padding: 35px; border-radius: 15px; backdrop-filter: blur(10px);
+    transition: all 0.3s ease; text-align: left;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 25px rgba(103, 232, 249, 0.2);
+}
+.service-card .icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--accent-cyan); }
+.service-card h3 { font-family: var(--font-sans); font-weight: 700; font-size: 1.4rem; color: white; margin-bottom: 15px; }
+.service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+/* --- METHODOLOGY (TIMELINE) SECTION --- */
+.timeline-container { position: relative; max-width: 1000px; margin: 0 auto; }
+.timeline-container::after {
+    content: ''; position: absolute; width: 4px; background: var(--gradient-primary);
+    top: 0; bottom: 0; left: 50%; margin-left: -2px; z-index: 1;
+}
+.timeline-item { padding: 10px 40px; position: relative; background: inherit; width: 50%; z-index: 2; }
+.timeline-item::after {
+    content: ''; position: absolute; width: 25px; height: 25px; right: -12.5px;
+    background-color: var(--accent-cyan); border: 4px solid var(--bg-light);
+    top: 25px; border-radius: 50%; z-index: 3;
+}
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+.timeline-item.left::before {
+    content: " "; height: 0; position: absolute; top: 32px; width: 0; z-index: 2;
+    right: 30px; border: medium solid white; border-width: 10px 0 10px 10px; border-color: transparent transparent transparent var(--bg-light);
+}
+.timeline-item.right::before {
+    content: " "; height: 0; position: absolute; top: 32px; width: 0; z-index: 2;
+    left: 30px; border: medium solid white; border-width: 10px 10px 10px 0; border-color: transparent var(--bg-light) transparent transparent;
+}
+.timeline-item.right::after { left: -12.5px; }
+.timeline-content { padding: 20px 30px; background: var(--bg-light); border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.timeline-content h3 { font-family: var(--font-serif); color: var(--primary-blue); margin-bottom: 10px; }
+.timeline-content p { font-size: 0.9rem; line-height: 1.6; }
+
+/* --- EXPERTISE SECTION --- */
+.expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.expertise-item {
+    background: white; padding: 30px; border-radius: 12px;
+    border-bottom: 5px solid var(--accent-gold);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.expertise-item:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+.expertise-item .icon { font-family: var(--font-mono); font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px; font-weight: 600; }
+.expertise-item h3 { font-size: 1.3rem; color: #1e3a8a; margin-bottom: 10px; }
+.expertise-item p { font-size: 1rem; color: #495057; }
+
+/* --- DISCLAIMER SECTION --- */
+.disclaimer-section { background-color: var(--bg-dark); padding: 80px 5%; }
+.disclaimer-box {
+    max-width: 800px; margin: 0 auto; padding: 40px;
+    border: 2px solid var(--accent-gold); border-radius: 15px;
+    background: rgba(245, 158, 11, 0.05);
+}
+.disclaimer-box h3 { font-family: var(--font-serif); color: var(--accent-gold); font-size: 1.8rem; margin-bottom: 15px; }
+.disclaimer-box p { color: var(--text-light); font-size: 1.1rem; line-height: 1.8; }
+
+/* --- INSCRIPTION SECTION --- */
+.inscription-section { background: var(--gradient-primary); }
+.inscription-section h2 { color: white; }
+.form-container { max-width: 700px; margin: 40px auto 0 auto; background: rgba(255, 255, 255, 0.1); padding: 50px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+.exclusivity-notice {
+    background: var(--accent-gold); color: var(--bg-dark);
+    padding: 15px; border-radius: 10px; font-weight: 700;
+    font-size: 1.3rem; margin-bottom: 30px;
+    display: inline-block; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.google-form-button {
+    display: inline-block; padding: 20px 50px; font-size: 1.2rem; font-weight: 700;
+    color: var(--primary-blue); background: white; border-radius: 50px; text-decoration: none;
+    transition: all 0.4s ease; position: relative;
+}
+.google-form-button:hover {
+    background: var(--accent-gold); color: var(--bg-dark);
+    transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* --- FOOTER --- */
+footer { padding: 60px 5% 30px; text-align: center; background: #0a192f; color: var(--text-light); border-top: 1px solid rgba(103, 232, 249, 0.2); }
+footer .copyright { margin-bottom: 20px; font-size: 1rem; }
+.contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+footer a { color: var(--accent-cyan); text-decoration: none; font-weight: 700; transition: all 0.3s ease; }
+footer a:hover { color: white; text-decoration: underline; }
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    h2 { font-size: 2.5rem; }
+    .hero-content .animate-title { font-size: 3rem; }
+    .services-grid, .expertise-grid { grid-template-columns: 1fr; }
+    
+    .logo-container { padding: 15px 30px; }
+    .logo { max-width: 280px; }
+    
+    .timeline-container::after { left: 20px; }
+    .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+    .timeline-item.left::before, .timeline-item.right::before {
+        left: 50px; border: medium solid white; border-width: 10px 10px 10px 0;
+        border-color: transparent var(--bg-light) transparent transparent;
+    }
+    .timeline-item.left::after, .timeline-item.right::after { left: 7.5px; }
+}
+</style>
+<body>
+    <video id="background-audio-video" src="Aura_Ogrzek.mp4" autoplay loop muted playsinline></video>
+    <button id="unmute-button">🔊</button>
+    
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLanguage('fr')">FR</button>
+        <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <!-- French Content -->
+    <div class="lang-content active" id="content-fr">
+        <header class="hero">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo TOP EXCELLENCE" class="logo">
+            </div>
+            <div class="hero-content">
+                <h1 class="animate-title fade-in-up">Transformez votre <span class="highlight">Projet de Fin de Cycle</span> en Succès</h1>
+                <p class="animate-subtitle fade-in-up">Un accompagnement sur-mesure par <strong>TOP EXCELLENCE</strong> pour structurer, développer et finaliser votre PFE avec excellence, de l'idée à la soutenance.</p>
+                <a href="#inscription-fr" class="cta-button fade-in-up">Découvrir l'Accompagnement</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="services-section" id="services-fr">
+                <h2 class="fade-in-up">Nos Services d'Accompagnement</h2>
+                <p class="section-subtitle fade-in-up">Nous vous fournissons les outils, l'expertise et le suivi nécessaires pour chaque étape de votre projet.</p>
+                <div class="services-grid">
+                    <div class="service-card fade-in-up"><div class="icon">💡</div><h3>Structuration & Idéation</h3><p>Nous vous aidons à définir les étapes clés (recherche, dev, test), à choisir les meilleures fonctionnalités et à intégrer des idées innovantes.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">💻</div><h3>Support Technique & Code</h3><p>Assistance sur n'importe quel langage de programmation. Nous fournissons des ressources et des ateliers pour accélérer vos compétences techniques.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">✍️</div><h3>Rédaction du Mémoire (LaTeX)</h3><p>Formation aux bonnes pratiques LaTeX et aide à la structuration de votre rapport (page de garde, sommaire, chapitres, bibliographie).</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">📈</div><h3>Diagrammes & Cycle de Vie</h3><p>Application et conception des diagrammes et cycles de vie essentiels en Génie Logiciel pour un projet professionnel et bien documenté.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">🎤</div><h3>Préparation de la Présentation</h3><p>Aide à la conception de votre présentation PowerPoint et simulations de soutenance pour vous préparer aux questions du jury.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">🤝</div><h3>Suivi & Mentorat</h3><p>Organisation de réunions régulières pour suivre votre progression, vous donner des retours constructifs et vous garder motivé.</p></div>
+                </div>
+            </section>
+            
+            <section class="bg-light-section" id="methodology-fr">
+                <h2 class="fade-in-up">Notre Méthodologie : Votre Projet, Étape par Étape</h2>
+                <p class="section-subtitle fade-in-up">Nous suivons un processus structuré pour garantir que rien n'est laissé au hasard.</p>
+                <div class="timeline-container">
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>1. Recherche & Planification</h3><p>Définition du sujet, recherche bibliographique, et établissement d'un plan de projet détaillé avec des objectifs clairs.</p></div></div>
+                    <div class="timeline-item right fade-in-right"><div class="timeline-content"><h3>2. Développement & Prototypage</h3><p>Phase de codage et de conception, avec des points de contrôle réguliers pour valider l'architecture et les fonctionnalités.</p></div></div>
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>3. Rédaction & Documentation</h3><p>Écriture du mémoire en parallèle du développement, en utilisant LaTeX pour un rendu professionnel et une gestion simple de la bibliographie.</p></div></div>
+                     <div class="timeline-item right fade-in-right"><div class="timeline-content"><h3>4. Test & Finalisation</h3><p>Phase de tests rigoureux, correction des bugs, et finalisation du projet et du rapport avant la soumission.</p></div></div>
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>5. Préparation à la Soutenance</h3><p>Création de la présentation, répétitions et simulations de soutenance pour une confiance maximale le jour J.</p></div></div>
+                </div>
+            </section>
+
+            <section class="expertise-section" id="expertise-fr">
+                <h2 class="fade-in-up">Nos Domaines d'Expertise</h2>
+                <p class="section-subtitle fade-in-up">Nous sommes spécialisés dans les domaines les plus porteurs et complexes du numérique.</p>
+                 <div class="expertise-grid">
+                    <div class="expertise-item fade-in-up"><img src="ai.gif" alt="AI" height="100"><h3>Intelligence Artificielle</h3><p>Du Machine Learning au Deep Learning, nous vous guidons dans la création de modèles intelligents et performants.</p></div>
+                    <div class="expertise-item fade-in-up"><img src="ds.gif" alt="DS" height="100"><h3>Data Science</h3><p>Nous vous aidons à analyser, visualiser et interpréter les données pour en extraire des informations de valeur.</p></div>
+                    <div class="expertise-item fade-in-up"><img src="se.gif" alt="SE" height="100"><h3>Génie Logiciel</h3><p>Maîtrisez les architectures logicielles, les design patterns et les cycles de vie pour construire des applications robustes.</p></div>
+                </div>
+            </section>
+
+            <section class="disclaimer-section" id="disclaimer-fr">
+                <div class="disclaimer-box fade-in-up">
+                    <h3>Notre Engagement : Vous Guider</h3>
+                    <p><strong>Clarification importante :</strong> Notre rôle est de vous mentorer, de vous former et de vous guider. Nous vous donnons les clés de la réussite, mais <strong>nous ne ferons pas le projet à votre place</strong>. Votre succès sera le fruit de votre travail, amplifié par notre expertise.</p>
+                </div>
+            </section>
+
+            <section class="inscription-section" id="inscription-fr">
+                <h2 class="fade-in-up">Prêt à Réussir votre PFE ?</h2>
+                <p class="section-subtitle fade-in-up" style="color: white; opacity: 1;">Rejoignez un programme d'accompagnement exclusif et mettez toutes les chances de votre côté.</p>
+                <div class="form-container fade-in-up">
+                    <div class="exclusivity-notice">⚠️ Places ultra-limitées : Seulement 2 groupes !</div>
+                    <p style="margin-bottom: 30px; font-size: 1.1rem;">Contactez-nous pour réserver votre entretien de sélection et obtenir un devis.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_jIAqHkKOHfvMT2xVAooZ5D8Zpq6nFboRHJAov_aFjfbu5w/viewform?usp=dialog" class="google-form-button">Postuler Maintenant</a>
+                </div>
+            </section>
+        </main>
+        <footer class="fade-in-up">
+            <p class="copyright">© 2025 TOP EXCELLENCE - Tous droits réservés.</p>
+            <div class="contact-info">
+                <p>Contact : <a href="tel:0770865634">0770 86 56 34</a></p>
+                <p>Email : <a href="mailto:Groupetopexcellence@gmail.com">Groupetopexcellence@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- English Content -->
+    <div class="lang-content" id="content-en">
+        <header class="hero">
+            <div class="logo-container">
+                <img src="logo.png" alt="TOP EXCELLENCE Logo" class="logo">
+            </div>
+            <div class="hero-content">
+                <h1 class="animate-title fade-in-up">Turn Your <span class="highlight">Final Year Project</span> into a Success Story</h1>
+                <p class="animate-subtitle fade-in-up">Tailored support by <strong>TOP EXCELLENCE</strong> to structure, develop, and finalize your project with excellence, from idea to defense.</p>
+                <a href="#inscription-en" class="cta-button fade-in-up">Discover Our Support Program</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="services-section" id="services-en">
+                <h2 class="fade-in-up">Our Support Services</h2>
+                <p class="section-subtitle fade-in-up">We provide the tools, expertise, and follow-up needed for every stage of your project.</p>
+                <div class="services-grid">
+                    <div class="service-card fade-in-up"><div class="icon">💡</div><h3>Structuring & Ideation</h3><p>We help you define key milestones (research, dev, testing), choose the best features, and integrate innovative ideas.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">💻</div><h3>Technical & Code Support</h3><p>Assistance with any programming language. We provide resources and workshops to accelerate your technical skills.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">✍️</div><h3>Thesis/Report Writing (LaTeX)</h3><p>Training on LaTeX best practices and assistance in structuring your report (cover page, table of contents, chapters, bibliography).</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">📈</div><h3>Diagrams & Lifecycles</h3><p>Application and design of essential diagrams and lifecycles in Software Engineering for a professional, well-documented project.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">🎤</div><h3>Presentation Preparation</h3><p>Help with designing your PowerPoint presentation and mock defense sessions to prepare you for the jury's questions.</p></div>
+                    <div class="service-card fade-in-up"><div class="icon">🤝</div><h3>Follow-up & Mentoring</h3><p>We organize regular meetings to track your progress, provide constructive feedback, and keep you motivated.</p></div>
+                </div>
+            </section>
+            
+            <section class="bg-light-section" id="methodology-en">
+                <h2 class="fade-in-up">Our Methodology: Your Project, Step by Step</h2>
+                <p class="section-subtitle fade-in-up">We follow a structured process to ensure nothing is left to chance.</p>
+                <div class="timeline-container">
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>1. Research & Planning</h3><p>Defining the topic, conducting a literature review, and establishing a detailed project plan with clear objectives.</p></div></div>
+                    <div class="timeline-item right fade-in-right"><div class="timeline-content"><h3>2. Development & Prototyping</h3><p>Coding and design phase, with regular checkpoints to validate the architecture and functionalities.</p></div></div>
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>3. Writing & Documentation</h3><p>Writing the report in parallel with development, using LaTeX for a professional look and easy bibliography management.</p></div></div>
+                     <div class="timeline-item right fade-in-right"><div class="timeline-content"><h3>4. Testing & Finalization</h3><p>Rigorous testing phase, bug fixing, and finalizing the project and report before submission.</p></div></div>
+                    <div class="timeline-item left fade-in-left"><div class="timeline-content"><h3>5. Defense Preparation</h3><p>Creating the presentation, rehearsing, and holding mock defense sessions for maximum confidence on D-day.</p></div></div>
+                </div>
+            </section>
+
+            <section class="expertise-section" id="expertise-en">
+                <h2 class="fade-in-up">Our Fields of Expertise</h2>
+                <p class="section-subtitle fade-in-up">We specialize in the most promising and complex digital fields.</p>
+                 <div class="expertise-grid">
+                    <div class="expertise-item fade-in-up"><div class="icon">AI</div><h3>Artificial Intelligence</h3><p>From Machine Learning to Deep Learning, we guide you in creating intelligent and high-performing models.</p></div>
+                    <div class="expertise-item fade-in-up"><div class="icon">DS</div><h3>Data Science</h3><p>We help you analyze, visualize, and interpret data to extract valuable insights.</p></div>
+                    <div class="expertise-item fade-in-up"><div class="icon">SE</div><h3>Software Engineering</h3><p>Master software architectures, design patterns, and lifecycles to build robust applications.</p></div>
+                </div>
+            </section>
+
+            <section class="disclaimer-section" id="disclaimer-en">
+                <div class="disclaimer-box fade-in-up">
+                    <h3>Our Commitment: To Guide You</h3>
+                    <p><strong>Important clarification:</strong> Our role is to mentor, train, and guide you. We give you the keys to success, but <strong>we will not do the project for you</strong>. Your success will be the result of your work, amplified by our expertise.</p>
+                </div>
+            </section>
+
+            <section class="inscription-section" id="inscription-en">
+                <h2 class="fade-in-up">Ready to Ace Your Final Project?</h2>
+                <p class="section-subtitle fade-in-up" style="color: white; opacity: 1;">Join an exclusive support program and give yourself the best chance of success.</p>
+                <div class="form-container fade-in-up">
+                    <div class="exclusivity-notice">⚠️ Highly Limited Spots: Only 2 groups!</div>
+                    <p style="margin-bottom: 30px; font-size: 1.1rem;">Contact us to book your selection interview and get a quote.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_jIAqHkKOHfvMT2xVAooZ5D8Zpq6nFboRHJAov_aFjfbu5w/viewform?usp=dialog" class="google-form-button">Apply Now</a>
+                </div>
+            </section>
+        </main>
+        <footer class="fade-in-up">
+            <p class="copyright">© 2025 TOP EXCELLENCE - All rights reserved.</p>
+            <div class="contact-info">
+                <p>Contact: <a href="tel:0770865634">0770 86 56 34</a></p>
+                <p>Email: <a href="mailto:Groupetopexcellence@gmail.com">Groupetopexcellence@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        function switchLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('content-' + lang).classList.add('active');
+            document.querySelector(`.lang-btn[onclick="switchLanguage('${lang}')"]`).classList.add('active');
+            resetAnimations();
+        }
+        function resetAnimations() {
+            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+            animatedElements.forEach(el => { el.classList.remove('animate'); });
+            setTimeout(() => { checkAnimations(); }, 100);
+        }
+        function checkAnimations() {
+            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+            animatedElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < window.innerHeight - elementVisible) { el.classList.add('animate'); }
+            });
+        }
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const video = document.getElementById('background-audio-video');
+            const unmuteButton = document.getElementById('unmute-button');
+            unmuteButton.addEventListener('click', () => {
+                video.play().catch(error => { console.error("Erreur vidéo :", error); });
+                if (video.muted) {
+                    video.muted = false;
+                    unmuteButton.innerHTML = '🔈';
+                } else {
+                    video.muted = true;
+                    unmuteButton.innerHTML = '🔊';
+                }
+            });
+            setTimeout(() => { checkAnimations(); }, 500);
+            window.addEventListener('scroll', checkAnimations);
+        });
+    </script>
+</body>
+</html>
