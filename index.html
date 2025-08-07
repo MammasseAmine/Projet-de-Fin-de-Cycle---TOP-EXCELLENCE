@@ -403,44 +403,81 @@ footer a:hover { color: white; text-decoration: underline; }
         </footer>
     </div>
     
-    <script>
-        function switchLanguage(lang) {
-            document.documentElement.lang = lang;
-            document.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('content-' + lang).classList.add('active');
-            document.querySelector(`.lang-btn[onclick="switchLanguage('${lang}')"]`).classList.add('active');
-            resetAnimations();
-        }
-        function resetAnimations() {
-            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
-            animatedElements.forEach(el => { el.classList.remove('animate'); });
-            setTimeout(() => { checkAnimations(); }, 100);
-        }
-        function checkAnimations() {
-            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
-            animatedElements.forEach(el => {
-                const elementTop = el.getBoundingClientRect().top;
-                const elementVisible = 150;
-                if (elementTop < window.innerHeight - elementVisible) { el.classList.add('animate'); }
-            });
-        }
-        window.addEventListener('DOMContentLoaded', (event) => {
-            const video = document.getElementById('background-audio-video');
-            const unmuteButton = document.getElementById('unmute-button');
-            unmuteButton.addEventListener('click', () => {
-                video.play().catch(error => { console.error("Erreur vidéo :", error); });
-                if (video.muted) {
-                    video.muted = false;
-                    unmuteButton.innerHTML = '🔈';
-                } else {
-                    video.muted = true;
-                    unmuteButton.innerHTML = '🔊';
-                }
-            });
-            setTimeout(() => { checkAnimations(); }, 500);
-            window.addEventListener('scroll', checkAnimations);
+   
+<script>
+    // Script pour le changement de langue
+    function switchLanguage(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('content-' + lang).classList.add('active');
+        document.querySelector(`.lang-btn[onclick="switchLanguage('${lang}')"]`).classList.add('active');
+        
+        // Réinitialiser les animations pour la nouvelle langue
+        resetAnimations();
+    }
+
+    // Fonction pour réinitialiser et relancer les animations
+    function resetAnimations() {
+        const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+        animatedElements.forEach(el => {
+            el.classList.remove('animate');
         });
-    </script>
+        setTimeout(() => {
+            checkAnimations();
+        }, 100);
+    }
+
+    // Fonction pour vérifier et déclencher les animations
+    function checkAnimations() {
+        const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+        
+        animatedElements.forEach(el => {
+            const elementTop = el.getBoundingClientRect().top;
+            const elementVisible = 150;
+            
+            if (elementTop < window.innerHeight - elementVisible) {
+                el.classList.add('animate');
+            }
+        });
+    }
+
+    // Script amélioré pour la vidéo de fond
+    window.addEventListener('DOMContentLoaded', (event) => {
+        const video = document.getElementById('background-audio-video');
+        const unmuteButton = document.getElementById('unmute-button');
+        
+        // ================================================================
+        // ====> ICI, LA LIGNE QUE NOUS AJOUTONS <====
+        // Définit le volume de la vidéo à 10%. Vous pouvez changer cette valeur.
+        video.volume = 0.01; 
+        // ================================================================
+
+        unmuteButton.addEventListener('click', () => {
+            // Tente de lancer la lecture de la vidéo (nécessaire après une interaction)
+            video.play().catch(error => {
+                console.error("Erreur lors de la tentative de lecture de la vidéo :", error);
+            });
+
+            // Inverse l'état du son
+            if (video.muted) {
+                video.muted = false;
+                unmuteButton.innerHTML = '🔈'; // Icône pour "son activé"
+            } else {
+                video.muted = true;
+                unmuteButton.innerHTML = '🔊'; // Icône pour "son coupé"
+            }
+        });
+
+        // Initialiser les animations au chargement de la page
+        setTimeout(() => {
+            checkAnimations();
+        }, 500);
+
+        // Écouter le scroll pour déclencher les animations
+        window.addEventListener('scroll', checkAnimations);
+    });
+
+</script>
 </body>
 </html>
